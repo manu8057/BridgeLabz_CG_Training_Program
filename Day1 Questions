@@ -195,7 +195,7 @@ Smaller Hand Angle at 3:30 -> 75.0 degrees
     int min=sc.nextInt();
     double hAngle=(hr%12)*30+min*0.5;
     double mAngle=min*6;
-    double angle=Math.abs(hAngle-mAngle);
+    double angle=Math.abs(hAngle-mAngle); 
     if(angle>180){
       angle=360-angle;
     }
