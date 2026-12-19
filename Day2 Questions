@@ -63,6 +63,7 @@ Root 1: 3.00 | Root 2: 2.00
 
 
 
+
 import java.util.*;
 public class Main
 {
@@ -70,25 +71,32 @@ public class Main
 		Scanner sc=new Scanner(System.in);
 	    System.out.println("Enter the value of a");
 	    int a=sc.nextInt();
-	    System.out.println("Enter the vaue of b");
+	    System.out.println("Enter the value of b");
 	    int b=sc.nextInt();
 	    System.out.println("Enter the value of c");
 	    int c=sc.nextInt();
 	    int D=b*b-4*a*c;
 	    if(D<0){
-	        System.out.println("Discriminant"+D);
+	        System.out.println("Discriminant "+D);
 	        System.out.println("Nature--Complex (No Real Roots)");
 	    }
 	    else if(D==0){
+	        double root=-b/(2.0*a);
 	        System.out.println("Discriminant "+D);
-	        System.out.println("one repeated root");
+	        System.out.println("One repeated root");
+	        System.out.println("Root = "+root);
 	    }
 	    else{
-	         System.out.println("Discriminant "+D);
-	         System.out.println("Two root");
+	        double root1=(-b+Math.sqrt(D))/(2.0*a);
+	        double root2=(-b-Math.sqrt(D))/(2.0*a);
+	        System.out.println("Discriminant "+D);
+	        System.out.println("Two distinct real roots");
+	        System.out.println("Root 1 = "+root1);
+	        System.out.println("Root 2 = "+root2);
 	    }
 	}
 }
+
 
 
 
