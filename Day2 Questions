@@ -101,7 +101,7 @@ public class Main
 
 
 
-Question number 3-- Hotel Room Tariff With Season, Weekend & Breakfast Rules
+Question number 7-- Hotel Room Tariff With Season, Weekend & Breakfast Rules
 Scenario
 At LakeView Resort, room types charge nightly base rates: 'S' Standard Rs 2500, 'D' Deluxe Rs 4000, and 'U' Suite Rs 7000. Peak-season bookings add 25% onto base, weekend nights add Rs 500 per night, and optional breakfast adds Rs 350 per night.
 Estimate the 3-night total bill for a Peak-season Weekend Deluxe room with breakfast.
@@ -153,4 +153,125 @@ public class Main{
     }
 }
 
+Question number 8--- Warehouse Four-Corner Overlap Rectangle Checker
+Scenario
+At MegaBay Storage, floor planner Sanjay verifies whether two reserved rectangular floor zones overlap on the ground map. Zone 1 spans bottom-left (0,0) to top-right (5,5), while Zone 2 spans (3,3) to (8,8). Two rectangles fail to overlap only when one sits completely left, right, above, or below the other.
+Check both zones and also report the overlapping area in square meters if they collide.
+1. Overlap Area: Compute overlap width = min(x2, x4) - max(x1, x3) and height = min(y2, y4) - max(y1, y3).
+2. Verdict: Overlap exists when width > 0 AND height > 0.
+Problem Requirement
+Detect whether two axis-aligned rectangles overlap and compute the overlap area.
+Sample Input
 
+
+Zone 1: (0,0) to (5,5) | Zone 2: (3,3) to (8,8)
+Sample Output
+
+
+Zones Overlap: Yes | Overlap Area: 4 sq.m
+
+
+
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter the value of x1");
+		int x1=sc.nextInt();
+		System.out.println("Enter the value of y1");
+		int y1=sc.nextInt();
+		System.out.println("Enter the value of x2");
+		int x2=sc.nextInt();
+		System.out.println("Enter the value of y2");
+		int y2=sc.nextInt();
+		System.out.println("Enter the value of x3");
+		int x3=sc.nextInt();
+		System.out.println("Enter the value of y3");
+		int y3=sc.nextInt();
+		System.out.println("Enter the value of x4");
+		int x4=sc.nextInt();
+		System.out.println("Enter the value of y4");
+		int y4=sc.nextInt();
+		
+		int width=Math.min(x2,x4)-Math.max(x1,x3);
+		int height=Math.min(y2,y4)-Math.max(y1,y3);
+		if(width>0 && height>0){
+		    System.out.println("Yes");
+		    System.out.println(width*height);
+		}
+		else{
+		    System.out.println("No");
+		}
+	}
+}
+
+
+
+
+
+Question number 9---Smart Thermostat Seasonal Energy Mode Selector
+Scenario
+At GreenTower Offices, the facility panel selects an air-conditioning mode from season ('S' Summer, 'W' Winter) and current room temperature in Celsius. In Summer: >28 C triggers 'High Cool', 23-28 C triggers 'Eco Cool', <23 C triggers 'Fan Only'. In Winter: <16 C triggers 'High Heat', 16-22 C triggers 'Eco Heat', >22 C triggers 'Fan Only'.
+Determine the active mode for Summer at 26 C and display recommended target temperature.
+1. Season Choice: Branch cleanly on 'S' vs 'W'.
+2. Temp Thresholds: Apply matching cooling/heating bands and display active mode.
+Problem Requirement
+Select the thermostat operating mode from season letter and indoor temperature.
+Sample Input
+
+
+Season: 'S' (Summer) | Room Temp: 26 C
+Sample Output
+
+
+
+Season: Summer | Temp: 26 C -> Mode: Eco Cool
+
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc=new Scanner(System.in);
+	    System.out.println("Enter Season");
+	    char season=sc.next().charAt(0);
+	    System.out.println("Enter temperature");
+	    int temperature=sc.nextInt();
+	    if(season=='S'){
+	        if(temperature>28){
+	            System.out.println("Summer");
+	            System.out.println("temperature--"+temperature);
+	            System.out.println("High Cool");
+	        }
+	        else if(temperature>=23 && temperature<=28){
+	            System.out.println("Summer");
+	             System.out.println("temperature--"+temperature);
+	            System.out.println("Eco Cool");
+	        }
+	        else{
+	            System.out.println("Summer");
+	             System.out.println("temperature--"+temperature);
+	            System.out.println("Fan Only");
+	        }
+	    }
+	    else{
+	        if(temperature<16){
+	            System.out.println("Winter");
+	             System.out.println("temperature--"+temperature);
+	            System.out.println("High heat");
+	        }
+	        else if(temperature>=16 && temperature<=22){
+	            System.out.println("Winter");
+	             System.out.println("temperature--"+temperature);
+	            System.out.println("Eco heat");
+	        }
+	        else{
+	            System.out.println("Winter");
+	             System.out.println("temperature--"+temperature);
+	            System.out.println("Fan Only");
+	        }
+	    }
+	}
+}
