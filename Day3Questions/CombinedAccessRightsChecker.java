@@ -15,6 +15,23 @@ public class CombinedAccessRightsChecker  {
       if((number&4)!=0){
          delete=true;
       }
-      
+      if(view){
+        System.out.println("View--"+"YES");
+      }
+      else{
+         System.out.println("View--"+"NO");
+      }
+      if(edit){
+        System.out.println("Edit--"+"YES");
+      }
+      else{
+        System.out.println("Edit--"+"NO");
+      }
+      if(delete){
+        System.out.println("Delete--"+"YES");
+      }
+      else{
+        System.out.println("Delete--"+"No");
+      }
   }
 }
